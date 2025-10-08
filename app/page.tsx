@@ -16,7 +16,7 @@ export default function Home() {
                 <meta name="description" content="Software Engineer Portfolio - Lasindu Tharumitha - C# .NET, Python, Next.js, JavaFX Developer" />
                 <meta name="keywords" content="Software Engineer, C# .NET, Python, Next.js, JavaFX, Portfolio" />
                 <meta name="author" content="Lasindu Tharumitha" />
-                <link rel="icon" href="/favicon.ico" />
+                <link rel="icon" href="/favicon-32x32.png" />
 
                 {/* Open Graph Meta Tags */}
                 <meta property="og:title" content="Lasindu Tharumitha - Software Engineer" />
