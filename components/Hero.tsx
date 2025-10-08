@@ -62,7 +62,7 @@ export default function Hero() {
                         </div>
 
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                            <span className="block text-gray-300">Hi, I'm</span>
+                            <span className="block text-gray-300">Hi, I&apos;m</span>
                             <span className="gradient-text typewriter-text relative">
                                 {displayText}
                                 <span className="typewriter-cursor">|</span>

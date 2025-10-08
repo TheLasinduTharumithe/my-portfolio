@@ -136,10 +136,10 @@ export default function Contact() {
                         <div className="w-6 h-px bg-blue-400"></div>
                     </div>
                     <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        Let's <span className="gradient-text">Work Together</span>
+                        Let&apos;s <span className="gradient-text">Work Together</span>
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        Ready to bring your ideas to life? Let's discuss how we can create something amazing together.
+                        Ready to bring your ideas to life? Let&apos;s discuss how we can create something amazing together.
                     </p>
                 </div>
 
@@ -152,7 +152,7 @@ export default function Contact() {
                                 Get In Touch
                             </h3>
                             <p className="text-gray-400 mb-8 leading-relaxed">
-                                I'm always excited to hear about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+                                I&apos;m always excited to hear about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
                             </p>
                         </div>
 

@@ -38,6 +38,7 @@ export default function Home() {
             <Contact />
             <Footer /> {/* Add the Footer here */}
             <BackToTop />
+
         </div>
     );
 }

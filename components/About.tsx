@@ -108,11 +108,11 @@ export default function About() {
                             <div className="space-y-4 text-gray-300 leading-relaxed">
                                 <p className="flex items-start gap-3">
                                     <span className="text-blue-400 mt-1">▸</span>
-                                    I'm <span className="text-white font-semibold">Lasindu Tharumitha</span>, an enthusiastic software engineering undergraduate with a strong foundation in software development principles and practical experience across various cutting-edge technologies.
+                                    I&apos;m <span className="text-white font-semibold">Lasindu Tharumitha</span>, an enthusiastic software engineering undergraduate with a strong foundation in software development principles and practical experience across various cutting-edge technologies.
                                 </p>
                                 <p className="flex items-start gap-3">
                                     <span className="text-blue-400 mt-1">▸</span>
-                                    Holding an <span className="text-green-400 font-semibold">HND in Software Engineering</span> and currently pursuing my undergraduate degree, I'm constantly expanding my knowledge in the ever-evolving field of technology.
+                                    Holding an <span className="text-green-400 font-semibold">HND in Software Engineering</span> and currently pursuing my undergraduate degree, I&apos;m constantly expanding my knowledge in the ever-evolving field of technology.
                                 </p>
                                 <p className="flex items-start gap-3">
                                     <span className="text-blue-400 mt-1">▸</span>
@@ -221,7 +221,7 @@ export default function About() {
                             href="#contact"
                             className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold transition-all duration-300 hover:transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25"
                         >
-                            <span>Let's Connect</span>
+                            <span>Let&apos;s Connect</span>
                             <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
