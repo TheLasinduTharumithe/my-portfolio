@@ -6,7 +6,8 @@ export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState('home');
-    const headerRef = useRef(null);
+    const headerRef = useRef<HTMLElement>(null);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
 
     const navItems = [
         { name: 'Home', href: '#home', icon: '🏠' },
@@ -38,14 +39,17 @@ export default function Header() {
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [navItems]);
 
     useEffect(() => {
         // Close mobile menu when clicking outside
         const handleClickOutside = (event: MouseEvent) => {
-            if (headerRef.current && !(headerRef.current as HTMLElement).contains(event.target as Node)) {
+            if (headerRef.current &&
+                !headerRef.current.contains(event.target as Node) &&
+                menuButtonRef.current &&
+                !menuButtonRef.current.contains(event.target as Node)) {
                 setIsMenuOpen(false);
             }
         };
@@ -57,12 +61,21 @@ export default function Header() {
             }
         };
 
+        // Close menu on resize (for better mobile experience)
+        const handleResize = () => {
+            if (window.innerWidth >= 1024) { // lg breakpoint
+                setIsMenuOpen(false);
+            }
+        };
+
         document.addEventListener('mousedown', handleClickOutside);
         document.addEventListener('keydown', handleEscapeKey);
+        window.addEventListener('resize', handleResize);
 
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
             document.removeEventListener('keydown', handleEscapeKey);
+            window.removeEventListener('resize', handleResize);
         };
     }, []);
 
@@ -70,19 +83,25 @@ export default function Header() {
     useEffect(() => {
         if (isMenuOpen) {
             document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
         } else {
             document.body.style.overflow = 'unset';
+            document.body.style.touchAction = 'unset';
         }
 
         return () => {
             document.body.style.overflow = 'unset';
+            document.body.style.touchAction = 'unset';
         };
     }, [isMenuOpen]);
 
     const scrollToSection = (href: string) => {
         const element = document.querySelector(href);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
             setIsMenuOpen(false);
         }
     };
@@ -109,7 +128,7 @@ export default function Header() {
                     {/* Logo */}
                     <a
                         href="#home"
-                        className="group flex items-center gap-2 md:gap-3"
+                        className="group flex items-center gap-2 md:gap-3 flex-shrink-0"
                         onClick={(e) => {
                             e.preventDefault();
                             scrollToSection('#home');
@@ -128,8 +147,8 @@ export default function Header() {
                     </a>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center space-x-1">
-                        {navItems.map((item, index) => (
+                    <div className="hidden lg:flex items-center space-x-1 flex-1 justify-center">
+                        {navItems.map((item) => (
                             <a
                                 key={item.name}
                                 href={item.href}
@@ -146,7 +165,7 @@ export default function Header() {
                                 <span className="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                     {item.icon}
                                 </span>
-                                <span className="text-sm md:text-base">{item.name}</span>
+                                <span className="text-sm md:text-base whitespace-nowrap">{item.name}</span>
 
                                 {/* Active indicator */}
                                 {activeSection === item.href.substring(1) && (
@@ -157,16 +176,18 @@ export default function Header() {
                                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-lg md:rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                             </a>
                         ))}
+                    </div>
 
-                        {/* Download CV Button */}
+                    {/* Desktop Download CV Button */}
+                    <div className="hidden lg:flex items-center flex-shrink-0">
                         <button
                             onClick={downloadCV}
-                            className="group flex items-center gap-2 ml-2 md:ml-4 px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg md:rounded-xl font-semibold transition-all duration-300 hover:transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 text-sm md:text-base"
+                            className="group flex items-center gap-2 ml-2 md:ml-4 px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg md:rounded-xl font-semibold transition-all duration-300 hover:transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 text-sm md:text-base whitespace-nowrap"
                         >
                             <svg className="w-3 h-3 md:w-4 md:h-4 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
-                            <span className="hidden sm:block">Download CV</span>
+                            <span>Download CV</span>
                         </button>
                     </div>
 
@@ -175,7 +196,7 @@ export default function Header() {
                         {/* Download CV Button - Mobile */}
                         <button
                             onClick={downloadCV}
-                            className="p-1.5 md:p-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-md md:rounded-lg transition-all duration-300 hover:transform hover:scale-110 hover:shadow-lg hover:shadow-blue-500/25"
+                            className="p-1.5 md:p-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-md md:rounded-lg transition-all duration-300 hover:transform hover:scale-110 hover:shadow-lg hover:shadow-blue-500/25 flex-shrink-0"
                             aria-label="Download CV"
                         >
                             <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -184,10 +205,12 @@ export default function Header() {
                         </button>
 
                         <button
-                            className="relative p-1.5 md:p-2 text-gray-300 hover:text-blue-400 transition-all duration-300 group"
+                            ref={menuButtonRef}
+                            className="relative p-1.5 md:p-2 text-gray-300 hover:text-blue-400 transition-all duration-300 group flex-shrink-0"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             aria-label="Toggle menu"
                             aria-expanded={isMenuOpen}
+                            aria-controls="mobile-menu"
                         >
                             <div className="relative w-5 h-5 md:w-6 md:h-6">
                                 <span className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 md:w-4 h-0.5 bg-current rounded-full transition-all duration-300 ${
@@ -208,9 +231,12 @@ export default function Header() {
                 </div>
 
                 {/* Mobile Menu */}
-                <div className={`lg:hidden transition-all duration-300 overflow-hidden ${
-                    isMenuOpen ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'
-                }`}>
+                <div
+                    id="mobile-menu"
+                    className={`lg:hidden transition-all duration-300 overflow-hidden ${
+                        isMenuOpen ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'
+                    }`}
+                >
                     <div className="glass-card rounded-xl md:rounded-2xl p-3 md:p-4 space-y-1 md:space-y-2 border border-gray-700/50 backdrop-blur-xl">
                         {navItems.map((item, index) => (
                             <a
@@ -227,15 +253,15 @@ export default function Header() {
                                 }`}
                                 style={{ animationDelay: `${index * 50}ms` }}
                             >
-                                <span className="text-base md:text-lg">{item.icon}</span>
-                                <span className="text-sm md:text-base">{item.name}</span>
+                                <span className="text-base md:text-lg flex-shrink-0">{item.icon}</span>
+                                <span className="text-sm md:text-base flex-1">{item.name}</span>
 
                                 {/* Active indicator for mobile */}
                                 {activeSection === item.href.substring(1) && (
-                                    <div className="ml-auto w-1.5 h-1.5 md:w-2 md:h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                                    <div className="ml-2 w-1.5 h-1.5 md:w-2 md:h-2 bg-blue-400 rounded-full animate-pulse flex-shrink-0"></div>
                                 )}
 
-                                <svg className={`w-3 h-3 md:w-4 md:h-4 ml-auto text-gray-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-300 ${
+                                <svg className={`w-3 h-3 md:w-4 md:h-4 text-gray-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-300 flex-shrink-0 ${
                                     activeSection === item.href.substring(1) ? 'text-blue-400' : ''
                                 }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

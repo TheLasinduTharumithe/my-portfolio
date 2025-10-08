@@ -624,5 +624,58 @@ html {
   .animate-pulse-glow {
     animation: none;
   }
+  /* Additional utility classes */
+
+  /* Custom gradient backgrounds */
+  .bg-gradient-blue-purple {
+    background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 100%);
+  }
+
+  .bg-gradient-blue-purple-hover {
+    background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+  }
+
+  /* Custom shadows */
+  .shadow-glow-blue {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+
+  .shadow-glow-blue-hover {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+  }
+
+  /* Custom border gradients */
+  .border-gradient-blue-purple {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, #3b82f6, #7c3aed) 1;
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 768px) {
+    .mobile-tap-highlight {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-safe-area {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  /* Loading states */
+  .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
 
 }

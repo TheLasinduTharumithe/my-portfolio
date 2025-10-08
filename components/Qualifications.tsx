@@ -237,33 +237,19 @@ export default function Qualifications() {
                                                 {qualification.description}
                                             </p>
 
-                                            {/* Action Buttons */}
+                                            {/* Action Button - View Certificate Only */}
                                             <div className="flex flex-col xs:flex-row gap-2 md:gap-3">
                                                 {qualification.certificateUrl && (
                                                     <button
                                                         onClick={() => viewCertificate(qualification.certificateUrl!)}
-                                                        className="group/btn flex items-center justify-center gap-1 md:gap-2 bg-gray-700/50 hover:bg-gray-600 text-gray-300 hover:text-white px-3 md:px-4 py-2 md:py-2.5 rounded-lg md:rounded-xl font-medium transition-all duration-300 hover:transform hover:scale-105 text-sm md:text-base"
+                                                        className="group/btn flex items-center justify-center gap-1 md:gap-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-4 md:px-6 py-2.5 md:py-3 rounded-lg md:rounded-xl font-medium transition-all duration-300 hover:transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 text-sm md:text-base"
                                                     >
-                                                        <svg className="w-3 h-3 md:w-4 md:h-4 group-hover/btn:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <svg className="w-4 h-4 md:w-5 md:h-5 group-hover/btn:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                         </svg>
                                                         View Certificate
                                                     </button>
-                                                )}
-
-                                                {/* Download Button */}
-                                                {qualification.certificateUrl && (
-                                                    <a
-                                                        href={qualification.certificateUrl}
-                                                        download
-                                                        className="group/btn flex items-center justify-center gap-1 md:gap-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-3 md:px-4 py-2 md:py-2.5 rounded-lg md:rounded-xl font-medium transition-all duration-300 hover:transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25 text-sm md:text-base"
-                                                    >
-                                                        <svg className="w-3 h-3 md:w-4 md:h-4 group-hover/btn:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                                        </svg>
-                                                        Download PDF
-                                                    </a>
                                                 )}
                                             </div>
                                         </div>
